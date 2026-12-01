@@ -493,6 +493,65 @@ const MODEL_REGISTRY: ModelConfig[] = [
     ]
   },
 
+  // Amazon Ergo 1.0
+  {
+    baseId: 'ergo-1.0',
+    name: 'Amazon Ergo 1.0',
+    provider: 'amazon',
+    category: 'text',
+    toolUse: true,
+    maxTokensLimit: 128000,
+    supportsThinking: false,
+    inferenceProfiles: [
+      {
+        type: 'global',
+        prefix: 'global',
+        regions: [
+          'us-east-1',
+          'us-east-2',
+          'us-west-1',
+          'us-west-2',
+          'eu-central-1',
+          'eu-central-2',
+          'eu-north-1',
+          'eu-south-1',
+          'eu-south-2',
+          'eu-west-1',
+          'eu-west-2',
+          'eu-west-3',
+          'ap-northeast-1',
+          'ap-northeast-2',
+          'ap-northeast-3',
+          'ap-south-1',
+          'ap-south-2',
+          'ap-southeast-1',
+          'ap-southeast-2',
+          'ap-southeast-3',
+          'ap-southeast-4',
+          'ca-central-1',
+          'sa-east-1'
+        ],
+        displaySuffix: '(Global)'
+      },
+      {
+        type: 'regional-us',
+        prefix: 'us',
+        regions: ['us-east-1', 'us-east-2', 'us-west-1', 'us-west-2'],
+        displaySuffix: '(US)'
+      }
+    ],
+    pricing: {
+      input: 0.001,
+      output: 0.003,
+      cacheRead: 0.00003,
+      cacheWrite: 0.00125
+    },
+    cache: {
+      supported: true,
+      cacheableFields: ['messages', 'system']
+    }
+  },
+
   // Amazon Nova Pro
   {
     baseId: 'nova-pro-v1:0',

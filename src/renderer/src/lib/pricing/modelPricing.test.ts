@@ -105,6 +105,32 @@ test('should calculate cost for Claude Opus 4.6', () => {
   expect(actualCost).toBeCloseTo(expectedCost, 6)
 })
 
+test('should calculate cost for Amazon Ergo 1.0', () => {
+  const modelId = 'global.amazon.ergo-1.0'
+  const pricingCalculator = new PricingCalculator(modelId)
+
+  const inputTokens = 1000
+  const outputTokens = 500
+  const cacheReadTokens = 200
+  const cacheWriteTokens = 100
+
+  const expectedCost =
+    (inputTokens * 0.001 +
+      outputTokens * 0.003 +
+      cacheReadTokens * 0.00003 +
+      cacheWriteTokens * 0.00125) /
+    1000
+
+  const actualCost = pricingCalculator.calculateTotalCost(
+    inputTokens,
+    outputTokens,
+    cacheReadTokens,
+    cacheWriteTokens
+  )
+
+  expect(actualCost).toBeCloseTo(expectedCost, 6)
+})
+
 test('should return 0 for unknown model', () => {
   const modelId = 'unknown-model'
   const pricingCalculator = new PricingCalculator(modelId)
